@@ -66,6 +66,24 @@ Eklentiyi Stremio'ya eklemek için aşağıdaki bağlantıları kullanabilirsini
 
 ---
 
+## 📱 Nuvio Eklentisi (Sunucusuz, Deneysel)
+
+`nuvio/` klasöründe, Nuvio uygulamasının içinde çalışan bir eklenti (plugin) var. Sunucu gerektirmez; telefon
+AnimeciX'e doğrudan bağlanır. Sadece kaynak (stream) sağlar: katalog, yayın takvimi ve bölüm listesi
+Nuvio'nun kendi TMDB verisinden gelir.
+
+Nuvio'da **Ayarlar → Eklentiler (Plugins) → Repo ekle** bölümüne şu adresi girin:
+
+```text
+https://raw.githubusercontent.com/hasan-ege/animecixnet-stremio-addon-extended/main/nuvio/manifest.json
+```
+
+> [!WARNING]
+> AnimeciX'in API'si Cloudflare bot korumasının arkasında ve tarayıcı olmayan istemcileri zaman zaman engelliyor.
+> Eklenti bu durumda kaynak döndürmez. Eklenti sistemi sadece Nuvio'nun GitHub'dan indirilen tam sürümünde vardır.
+
+---
+
 ## 🛠️ Kendi Sunucunuzda / Bilgisayarınızda Çalıştırma
 
 ### Yöntem A: Docker ile Çalıştırma (Önerilen)

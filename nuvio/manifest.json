@@ -1,0 +1,20 @@
+{
+  "name": "AnimeciX (Nuvio)",
+  "version": "0.1.0",
+  "description": "AnimeciX Türkçe altyazılı anime kaynakları; Nuvio içinde, sunucu olmadan çalışır.",
+  "author": "hasan-ege",
+  "scrapers": [
+    {
+      "id": "animecix",
+      "name": "AnimeciX",
+      "description": "TMDB ID ile AnimeciX'teki animeyi bulur ve Tau Video kaynaklarını (Türkçe altyazılı) getirir.",
+      "version": "0.1.0",
+      "filename": "providers/animecix.js",
+      "supportedTypes": ["movie", "tv"],
+      "enabled": true,
+      "logo": "https://raw.githubusercontent.com/hasan-ege/animecixnet-stremio-addon-extended/main/static/images/animecix.png",
+      "contentLanguage": ["tr"],
+      "formats": ["mp4"]
+    }
+  ]
+}
