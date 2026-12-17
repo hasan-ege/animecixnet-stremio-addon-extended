@@ -66,6 +66,20 @@ Eklentiyi Stremio'ya eklemek için aşağıdaki bağlantıları kullanabilirsini
 
 ---
 
+## 📱 Telefonda Yerel Çalıştırma (Termux, Android)
+
+Sunucu olmadan, eklentinin kendisini telefonda çalıştırır. [Termux](https://f-droid.org/packages/com.termux/)'u
+F-Droid'den kurun ve içinde şunu çalıştırın (ilk seferde kurar, sonraki seferlerde günceller ve başlatır):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hasan-ege/animecixnet-stremio-addon-extended/main/termux.sh -o ~/animecix.sh && bash ~/animecix.sh
+```
+
+Sonra Nuvio'ya veya Stremio'ya `http://127.0.0.1:7000/manifest.json` adresini ekleyin. Sonraki açılışlarda sadece
+`bash ~/animecix.sh` yeterli. Termux açık kalmalı; Android ayarlarında Termux için pil optimizasyonunu kapatın.
+
+---
+
 ## 📱 Nuvio Eklentisi (Sunucusuz, Deneysel)
 
 `nuvio/` klasöründe, Nuvio uygulamasının içinde çalışan bir eklenti (plugin) var. Sunucu gerektirmez; telefon
