@@ -6,8 +6,11 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
+import android.provider.Settings;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -58,9 +61,23 @@ public class MainActivity extends Activity {
         setContentView(root);
 
         if (state == null) {
-            if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
             startForegroundService(new Intent(this, NodeService.class));
+            // Pil izni, bildirim penceresi kapanınca sorulur; ikisi üst üste açılmasın
+            if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
+            else requestBatteryExemption();
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        requestBatteryExemption();
+    }
+
+    /** Pil tasarrufu sunucuyu kapatmasın; izin verilene kadar her açılışta sorulur. */
+    private void requestBatteryExemption() {
+        if (getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName())) return;
+        startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.parse("package:" + getPackageName())));
     }
 
     @Override

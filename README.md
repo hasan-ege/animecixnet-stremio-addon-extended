@@ -75,7 +75,7 @@ başlar; Nuvio'ya veya Stremio'ya `http://127.0.0.1:7000/manifest.json` adresini
 android/build.sh          # android/build/animecix-arm64-v8a.apk
 ```
 
-Gerekenler betiğin başında yazılı. Telefon yeniden başlatılınca uygulamayı bir kez açmak gerekir. Güncellemeyi eskisinin
+Gerekenler betiğin başında yazılı. Uygulama ilk açılışta bildirim ve pil muafiyeti izinlerini ister; telefon yeniden başlayınca kendiliğinden açılır. Güncellemeyi eskisinin
 üzerine kurabilmek için APK'yı hep aynı imza anahtarıyla derleyin (varsayılan: `~/.android/debug.keystore`).
 
 ---
