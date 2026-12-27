@@ -1,5 +1,7 @@
 // Haftalık yayın takviminden bir animenin sıradaki bölümünü bulur (saf fonksiyonlar, testlerde kullanılır).
 
+const turkish = require('../../../src/turkish');
+
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
@@ -39,11 +41,10 @@ function findNextEpisode(calendarDays, titleId, now = new Date()) {
 function formatNextEpisodeLine(next) {
     if (!next || !(next.date instanceof Date) || isNaN(next.date.getTime())) return '';
     const hasTime = next.date.getUTCHours() !== 0 || next.date.getUTCMinutes() !== 0;
-    const dayText = next.date.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', weekday: 'long' });
     const timeText = hasTime
-        ? ', ' + next.date.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' })
+        ? ', ' + turkish.time(next.date).slice(0, 5)
         : '';
-    return `⏭️ Sıradaki: ${next.episode}. Bölüm — ${dayText.replace(',', '')}${timeText}`;
+    return `⏭️ Sıradaki: ${next.episode}. Bölüm — ${turkish.longDate(next.date)}${timeText}`;
 }
 
 module.exports = { findNextEpisode, formatNextEpisodeLine };

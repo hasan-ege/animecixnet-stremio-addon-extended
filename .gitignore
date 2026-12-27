@@ -4,3 +4,5 @@ hasan*
 *.pub
 .env
 static/subs/
+android/build/
+*.apk

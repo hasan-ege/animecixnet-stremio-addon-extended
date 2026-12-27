@@ -3,6 +3,8 @@
  * Gerçek zamanlı SSE (Server-Sent Events) ve anlık veri akışı destekli
  */
 
+const turkish = require('./turkish');
+
 const ADJECTIVES = [
     "strong", "fashionable", "clever", "brave", "cosmic", "sleepy", "speedy",
     "golden", "silent", "mighty", "mystic", "epic", "fluffy", "frosty", "jolly",
@@ -195,7 +197,7 @@ class ConnectionTracker {
         const logEntry = {
             id: `${now}-${Math.random().toString(36).substr(2, 4)}`,
             timestamp: now,
-            time: new Date(now).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+            time: turkish.time(now),
             method: req.method || 'GET',
             path: req.url,
             action: action.title,
@@ -211,7 +213,7 @@ class ConnectionTracker {
                 nickname: nickname,
                 device: newDevice,
                 firstSeen: now,
-                firstSeenTime: new Date(now).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+                firstSeenTime: turkish.time(now),
                 lastSeen: now,
                 lastUrl: req.url,
                 lastAction: action,
@@ -239,7 +241,7 @@ class ConnectionTracker {
         this.recentRequests.unshift({
             id: `${now}-${Math.random().toString(36).substr(2, 4)}`,
             timestamp: now,
-            time: new Date(now).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+            time: turkish.time(now),
             method: req.method || 'GET',
             path: req.url,
             action: action.title,
@@ -346,7 +348,7 @@ class ConnectionTracker {
                     nickname: client.nickname || getNickname(client.ip),
                     ip: client.maskedIp,
                     cihaz: client.device,
-                    ilkGorulme: client.firstSeenTime || new Date(client.firstSeen).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+                    ilkGorulme: client.firstSeenTime || turkish.time(client.firstSeen),
                     sonIstek: client.lastUrl,
                     sonEylem: client.lastAction ? client.lastAction.title : 'Bilinmiyor',
                     eylemRozet: client.lastAction ? client.lastAction.badge : '🌐 İstek',
@@ -369,8 +371,8 @@ class ConnectionTracker {
 
         return {
             status: "online",
-            zaman: new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }),
-            tarih: new Date().toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+            zaman: turkish.time(new Date()),
+            tarih: turkish.shortDate(new Date()),
             anlikEszamanliIstek: this.activeRequests,
             aktifKullanici5Dk: active5m,
             aktifKullanici1Dk: active1m,

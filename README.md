@@ -66,6 +66,20 @@ Eklentiyi Stremio'ya eklemek için aşağıdaki bağlantıları kullanabilirsini
 
 ---
 
+## 📱 Android Uygulaması (Sunucusuz)
+
+`android/` klasörü, eklentiyi Node.js ile birlikte tek bir APK'ya paketler. Uygulama açılınca sunucu telefonun içinde
+başlar; Nuvio'ya veya Stremio'ya `http://127.0.0.1:7000/manifest.json` adresini ekleyin. Sunucuya ağdaki diğer cihazlar erişemez.
+
+```bash
+android/build.sh          # android/build/animecix-arm64-v8a.apk
+```
+
+Gerekenler betiğin başında yazılı. Telefon yeniden başlatılınca uygulamayı bir kez açmak gerekir. Güncellemeyi eskisinin
+üzerine kurabilmek için APK'yı hep aynı imza anahtarıyla derleyin (varsayılan: `~/.android/debug.keystore`).
+
+---
+
 ## 📱 Telefonda Yerel Çalıştırma (Termux, Android)
 
 Sunucu olmadan, eklentinin kendisini telefonda çalıştırır. [Termux](https://f-droid.org/packages/com.termux/)'u

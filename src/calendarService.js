@@ -2,21 +2,14 @@ const Axios = require('axios');
 const header = require('../header');
 const { signer } = require('./signer');
 const { saveKnownTitle } = require('./search');
+const turkish = require('./turkish');
 const fs = require('fs');
 const path = require('path');
 
 const CACHE_FILE = path.join(__dirname, 'calendar_cache.json');
 const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 dakikada bir otomatik yenile
 
-const WEEKDAY_MAP = {
-    Mon: 'pazartesi',
-    Tue: 'sali',
-    Wed: 'carsamba',
-    Thu: 'persembe',
-    Fri: 'cuma',
-    Sat: 'cumartesi',
-    Sun: 'pazar'
-};
+const WEEKDAY_KEYS = ['pazar', 'pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi'];
 
 const DAY_TITLES = {
     pazartesi: 'Pazartesi',
@@ -47,8 +40,6 @@ const DAY_GENRE_MAP = {
     'all': 'all'
 };
 
-const dFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Istanbul' });
-
 // Bellek içi takvim verisi
 let calendarDays = [];
 let lastFetchedAt = null;
@@ -72,26 +63,14 @@ try {
  */
 function getDayKeyFromDate(dateInput) {
     if (!dateInput) return null;
-    try {
-        const d = new Date(dateInput);
-        if (isNaN(d.getTime())) return null;
-        const weekday = dFormatter.format(d);
-        return WEEKDAY_MAP[weekday] || null;
-    } catch {
-        return null;
-    }
+    return WEEKDAY_KEYS[turkish.weekday(dateInput)] || null;
 }
 
 /**
  * Bugünün Türkiye saatine göre gün anahtarını döner
  */
 function getTodayDayKey() {
-    try {
-        const weekday = dFormatter.format(new Date());
-        return WEEKDAY_MAP[weekday] || 'pazartesi';
-    } catch {
-        return 'pazartesi';
-    }
+    return WEEKDAY_KEYS[turkish.weekday(new Date())];
 }
 
 /**

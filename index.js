@@ -11,7 +11,12 @@ const app = express();
 app.disable('x-powered-by');
 
 function getLocalIP() {
-    const interfaces = os.networkInterfaces();
+    let interfaces = {};
+    try {
+        interfaces = os.networkInterfaces();
+    } catch (e) {
+        // Android 11+ uygulamalara ağ arayüzlerini listeletmez
+    }
     for (const name of Object.keys(interfaces)) {
         for (const iface of interfaces[name]) {
             if (iface.family === 'IPv4' && !iface.internal) {
@@ -36,7 +41,7 @@ if (module.parent) {
     module.exports = app;
 } else {
     const PORT = process.env.PORT || 7000;
-    app.listen(PORT, '0.0.0.0', function (err) {
+    app.listen(PORT, process.env.HOST || '0.0.0.0', function (err) {
         if (err) {
             return console.error("Error :" + err);
         }

@@ -1,6 +1,8 @@
 // Saf (ağ/IO kullanmayan) yardımcılar: başlık düzenleme, ID ve katalog parametresi ayrıştırma.
 // test/ altındaki birim testleri bu dosyayı doğrudan kullanır.
 
+const turkish = require('../../../src/turkish');
+
 /**
  * Türkçe başlık düzeni (Bağlaçlar hariç her kelimenin ilk harfi büyük).
  */
@@ -13,7 +15,7 @@ function toTurkishTitleCase(str) {
     const words = str.split(/\s+/);
     const formattedWords = words.map((word, index) => {
         if (!word) return '';
-        const lower = word.toLocaleLowerCase('tr-TR');
+        const lower = turkish.lower(word);
         const cleanWord = lower.replace(/[^a-zçğıöşü]/gi, '');
 
         if (['ova', 'tv', 'ona', 'bd', 'dvd'].includes(cleanWord)) {
@@ -25,7 +27,7 @@ function toTurkishTitleCase(str) {
         if (basePart.length >= 2 && basePart === basePart.toUpperCase() && !conjunctions.has(cleanWord)) {
             const parts = word.split(/['’]/);
             if (parts.length > 1) {
-                return parts[0].toUpperCase() + "'" + parts.slice(1).join("'").toLocaleLowerCase('tr-TR');
+                return parts[0].toUpperCase() + "'" + turkish.lower(parts.slice(1).join("'"));
             }
             return word.toUpperCase();
         }
@@ -34,9 +36,8 @@ function toTurkishTitleCase(str) {
             return lower;
         }
 
-        return lower.replace(/^([^\p{L}]*)(\p{L})(.*)$/u, (match, prefix, firstChar, rest) => {
-            return prefix + firstChar.toLocaleUpperCase('tr-TR') + rest;
-        });
+        // Baştaki noktalama ve rakamları atlayıp ilk harfi büyütür (\p{L} ICU gerektirdiği için aralıkla yazıldı)
+        return lower.replace(/[a-z\u00c0-\u1fff\u3040-\uffff]/, turkish.upper);
     });
 
     return formattedWords.join(' ');
